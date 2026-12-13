@@ -1,21 +1,27 @@
 # Minhas Métricas
 
-Formulário estático e responsivo para organizar informações temporárias e compartilhá-las pelo WhatsApp.
+Aplicativo estático e responsivo para prospecção e organização de contatos.
 
-## Publicação
-O projeto pode ser publicado pelo GitHub Pages:
+## Publicação no GitHub Pages
 1. Abra **Settings** do repositório.
 2. Entre em **Pages**.
 3. Em **Build and deployment**, selecione **Deploy from a branch**.
 4. Escolha a branch `main` e a pasta `/(root)`, depois salve.
 
-## Privacidade e funcionamento
-- Não há backend, banco de dados ou integração com planilhas.
-- O código não usa localStorage, sessionStorage, cookies, analytics ou scripts externos.
-- Os campos ficam somente na memória da página enquanto ela está aberta.
-- O botão Compartilhar usa a janela nativa do dispositivo (`navigator.share`) quando disponível.
-- Em navegadores sem compartilhamento nativo, abre o WhatsApp Click to Chat com o texto preenchido. Nesse fallback, o texto é incluído na URL enviada ao WhatsApp.
-- O usuário escolhe o contato e confirma o envio no WhatsApp.
-- O formulário não é apagado automaticamente após compartilhar. O usuário deve usar **Limpar formulário** quando terminar.
+## Funcionalidades
+- Cadastro de interessados com nome do custodiado, CPF, contato, parentesco, telefone, observações e status.
+- Lista local com pesquisa e filtro por status.
+- Edição e exclusão individual ou total.
+- Compartilhamento do registro pelo menu nativo do aparelho; em navegadores sem esse recurso, usa WhatsApp Click to Chat.
+- Interface responsiva para celular e computador.
 
-**Atenção:** não é possível garantir apagamento de capturas de tela, histórico do navegador, memória do sistema operacional, dados do aplicativo de compartilhamento ou mensagens já enviadas. Evite inserir dados além do necessário e use o site somente em dispositivo confiável.
+## Armazenamento e privacidade
+- O aplicativo usa **IndexedDB** do navegador para manter os cadastros no aparelho e perfil de navegador em que foram criados.
+- Não existe backend, planilha, sincronização, conta de usuário ou envio automático dos cadastros ao GitHub.
+- Os dados não aparecem automaticamente em outro celular ou computador.
+- Apagar os dados do site/navegador, trocar de perfil, usar navegação privada ou perder o aparelho pode apagar ou tornar os registros inacessíveis.
+- IndexedDB não é um cofre criptografado. Qualquer pessoa com acesso ao aparelho e ao perfil do navegador pode potencialmente acessar os registros.
+- Não armazene dados além do necessário. Proteja o aparelho com senha/biometria e não compartilhe o perfil do navegador.
+- O conteúdo enviado ao WhatsApp passa a ser tratado pelo aplicativo e pelo destinatário. O site não consegue apagar mensagens já enviadas.
+
+O repositório contém apenas o código do aplicativo. **Nunca inclua cadastros reais, CPFs, telefones ou informações de clientes em arquivos ou commits do GitHub.**
