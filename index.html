@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13243a">
+  <meta name="description" content="Formulário temporário para organizar informações e compartilhá-las pelo WhatsApp.">
+  <title>Minhas Métricas | Compartilhamento</title>
+  <style>
+    :root{color-scheme:light;--navy:#13243a;--blue:#2457a6;--bg:#f3f6fa;--ink:#172334;--muted:#64748b;--line:#d9e1ec;--green:#16834a;--red:#b42318}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    header{background:var(--navy);color:#fff;padding:24px 18px}
+    .header-inner,main{width:min(100% - 32px,720px);margin-inline:auto}
+    .brand{margin:0;font-size:clamp(1.35rem,4vw,1.8rem);letter-spacing:.02em}
+    .subtitle{margin:4px 0 0;color:#d5deea;font-size:.94rem}
+    main{padding:28px 0 48px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 28px rgba(19,36,58,.06)}
+    h2{margin:0 0 5px;font-size:1.25rem}
+    .intro{margin:0 0 22px;color:var(--muted);font-size:.94rem}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .field{display:flex;flex-direction:column;gap:6px;min-width:0}
+    .full{grid-column:1/-1}
+    label{font-size:.92rem;font-weight:650}
+    input,textarea{width:100%;min-height:48px;border:1px solid #c8d3e0;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}
+    textarea{min-height:116px;resize:vertical}
+    input:focus,textarea:focus{outline:3px solid rgba(36,87,166,.16);border-color:var(--blue)}
+    .hint{color:var(--muted);font-size:.8rem}
+    .privacy{margin:20px 0;padding:12px 14px;background:#f0f6ff;border:1px solid #d7e6fb;border-radius:10px;color:#314967;font-size:.86rem}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    button{border:0;border-radius:11px;min-height:50px;padding:12px 18px;font:700 1rem system-ui;cursor:pointer}
+    button:focus-visible{outline:3px solid #8bb7ff;outline-offset:2px}
+    .send{flex:1;background:var(--green);color:white}
+    .clear{background:#edf1f6;color:#26364a}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .status{min-height:24px;margin:12px 0 0;font-size:.9rem;color:var(--muted)}
+    footer{padding:0 16px 26px;text-align:center;color:var(--muted);font-size:.8rem}
+    @media(max-width:560px){header{padding:20px 16px}.header-inner,main{width:min(100% - 24px,720px)}main{padding-top:18px}.grid{grid-template-columns:1fr;gap:14px}.full{grid-column:auto}.actions{flex-direction:column}.actions button{width:100%}.card{border-radius:14px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1 class="brand">MINHAS MÉTRICAS</h1>
+      <p class="subtitle">Formulário temporário para compartilhamento</p>
+    </div>
+  </header>
+  <main>
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Novo registro</h2>
+      <p class="intro">Preencha os campos e compartilhe as informações pelo WhatsApp.</p>
+      <form id="record-form" autocomplete="off">
+        <div class="grid">
+          <div class="field full">
+            <label for="custodiado">Nome do custodiado</label>
+            <input id="custodiado" name="custodiado" type="text" maxlength="120" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="cpf">CPF</label>
+            <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="contato">Nome do contato</label>
+            <input id="contato" name="contato" type="text" maxlength="120" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="parentesco">Parentesco</label>
+            <input id="parentesco" name="parentesco" type="text" maxlength="60" placeholder="Ex.: mãe, irmão, esposa" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="fone">Telefone do contato</label>
+            <input id="fone" name="fone" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000" autocomplete="off">
+          </div>
+          <div class="field full">
+            <label for="observacao">Observações</label>
+            <textarea id="observacao" name="observacao" maxlength="1000" placeholder="Digite uma observação breve..." autocomplete="off"></textarea>
+            <span class="hint">Máximo de 1.000 caracteres.</span>
+          </div>
+        </div>
+        <div class="privacy"><strong>Privacidade:</strong> este site não possui banco de dados e não grava os campos no armazenamento do navegador. As informações permanecem apenas na página aberta até você limpar o formulário ou fechar a página. Ao compartilhar, o conteúdo será entregue ao aplicativo escolhido.</div>
+        <div class="actions">
+          <button class="send" id="share-btn" type="button">Compartilhar pelo WhatsApp</button>
+          <button class="clear" id="clear-btn" type="reset">Limpar formulário</button>
+        </div>
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer>Minhas Métricas · Não feche a página antes de concluir o compartilhamento.</footer>
+  <script>
+    const form = document.getElementById('record-form');
+    const status = document.getElementById('status');
+    const shareButton = document.getElementById('share-btn');
+    const cpf = document.getElementById('cpf');
+    const phone = document.getElementById('fone');
+
+    function digits(value){ return value.replace(/\\D/g, ''); }
+    cpf.addEventListener('input', () => {
+      let v = digits(cpf.value).slice(0,11);
+      v = v.replace(/(\\d{3})(\\d)/, '$1.$2').replace(/(\\d{3})(\\d)/, '$1.$2').replace(/(\\d{3})(\\d{1,2})$/, '$1-$2');
+      cpf.value = v;
+    });
+    phone.addEventListener('input', () => {
+      let v = digits(phone.value).slice(0,11);
+      if(v.length > 10) v = v.replace(/(\\d{2})(\\d{5})(\\d{0,4})/, '($1) $2-$3');
+      else if(v.length > 6) v = v.replace(/(\\d{2})(\\d{4})(\\d{0,4})/, '($1) $2-$3');
+      else if(v.length > 2) v = v.replace(/(\\d{2})(\\d+)/, '($1) $2');
+      phone.value = v;
+    });
+
+    function buildMessage(){
+      const data = new FormData(form);
+      const fields = [
+        ['NOME DO CUSTODIADO', data.get('custodiado')],
+        ['CPF', data.get('cpf')],
+        ['CONTATO', data.get('contato')],
+        ['PARENTESCO', data.get('parentesco')],
+        ['FONE', data.get('fone')],
+        ['OBSERVAÇÕES', data.get('observacao')]
+      ];
+      return 'DADOS DO REGISTRO\\n\\n' + fields.map(([label,value]) => label + ': ' + (String(value || '').trim() || 'Não informado')).join('\\n');
+    }
+
+    shareButton.addEventListener('click', async () => {
+      if(!form.reportValidity()) return;
+      const message = buildMessage();
+      status.textContent = '';
+      try{
+        if(navigator.share){
+          await navigator.share({text: message});
+          status.textContent = 'Compartilhamento concluído ou entregue ao aplicativo escolhido. Confira o WhatsApp antes de limpar os dados.';
+        }else{
+          const url = 'https://wa.me/?text=' + encodeURIComponent(message);
+          window.open(url, '_blank', 'noopener,noreferrer');
+          status.textContent = 'O WhatsApp foi aberto. Escolha o contato e confirme o envio. Os dados continuam no formulário.';
+        }
+      }catch(error){
+        if(error && error.name === 'AbortError'){
+          status.textContent = 'Compartilhamento cancelado. Seus dados continuam no formulário.';
+        }else{
+          status.textContent = 'Não foi possível abrir o compartilhamento. Verifique o navegador e tente novamente.';
+        }
+      }
+    });
+
+    form.addEventListener('reset', () => {
+      status.textContent = 'Campos limpos. Nenhum registro foi salvo pelo site.';
+    });
+  </script>
+</body>
+</html>
