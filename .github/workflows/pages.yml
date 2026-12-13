@@ -1,4 +1,5 @@
 name: Deploy static site to GitHub Pages
+# Fresh deployment trigger after the previous Pages artifact lookup issue.
 
 on:
   push:
