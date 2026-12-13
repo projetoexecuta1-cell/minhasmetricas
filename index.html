@@ -1,151 +1,90 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#13243a">
-  <meta name="description" content="Formulário temporário para organizar informações e compartilhá-las pelo WhatsApp.">
-  <title>Minhas Métricas | Compartilhamento</title>
-  <style>
-    :root{color-scheme:light;--navy:#13243a;--blue:#2457a6;--bg:#f3f6fa;--ink:#172334;--muted:#64748b;--line:#d9e1ec;--green:#16834a;--red:#b42318}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-    header{background:var(--navy);color:#fff;padding:24px 18px}
-    .header-inner,main{width:min(100% - 32px,720px);margin-inline:auto}
-    .brand{margin:0;font-size:clamp(1.35rem,4vw,1.8rem);letter-spacing:.02em}
-    .subtitle{margin:4px 0 0;color:#d5deea;font-size:.94rem}
-    main{padding:28px 0 48px}
-    .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,4vw,30px);box-shadow:0 8px 28px rgba(19,36,58,.06)}
-    h2{margin:0 0 5px;font-size:1.25rem}
-    .intro{margin:0 0 22px;color:var(--muted);font-size:.94rem}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-    .field{display:flex;flex-direction:column;gap:6px;min-width:0}
-    .full{grid-column:1/-1}
-    label{font-size:.92rem;font-weight:650}
-    input,textarea{width:100%;min-height:48px;border:1px solid #c8d3e0;border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);font:inherit}
-    textarea{min-height:116px;resize:vertical}
-    input:focus,textarea:focus{outline:3px solid rgba(36,87,166,.16);border-color:var(--blue)}
-    .hint{color:var(--muted);font-size:.8rem}
-    .privacy{margin:20px 0;padding:12px 14px;background:#f0f6ff;border:1px solid #d7e6fb;border-radius:10px;color:#314967;font-size:.86rem}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-    button{border:0;border-radius:11px;min-height:50px;padding:12px 18px;font:700 1rem system-ui;cursor:pointer}
-    button:focus-visible{outline:3px solid #8bb7ff;outline-offset:2px}
-    .send{flex:1;background:var(--green);color:white}
-    .clear{background:#edf1f6;color:#26364a}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .status{min-height:24px;margin:12px 0 0;font-size:.9rem;color:var(--muted)}
-    footer{padding:0 16px 26px;text-align:center;color:var(--muted);font-size:.8rem}
-    @media(max-width:560px){header{padding:20px 16px}.header-inner,main{width:min(100% - 24px,720px)}main{padding-top:18px}.grid{grid-template-columns:1fr;gap:14px}.full{grid-column:auto}.actions{flex-direction:column}.actions button{width:100%}.card{border-radius:14px}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#13243a">
+<meta name="description" content="Agenda pessoal de prospecção e contatos.">
+<title>Minhas Métricas | Prospecção</title>
+<style>
+:root{color-scheme:light;--navy:#13243a;--blue:#2457a6;--bg:#f3f6fa;--ink:#172334;--muted:#64748b;--line:#d9e1ec;--green:#16834a;--red:#b42318;--amber:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:22px 18px}.header-inner,main{width:min(100% - 28px,820px);margin:auto}.brand{margin:0;font-size:clamp(1.35rem,4vw,1.8rem)}.subtitle{margin:3px 0 0;color:#d5deea;font-size:.92rem}
+main{padding:22px 0 44px}.tabs{display:flex;gap:8px;margin-bottom:16px}.tab{flex:1;background:#e6ebf2;color:#26364a}.tab.active{background:var(--blue);color:white}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(16px,4vw,26px);box-shadow:0 6px 22px rgba(19,36,58,.05);margin-bottom:16px}
+h2{margin:0 0 5px;font-size:1.2rem}.intro{margin:0 0 18px;color:var(--muted);font-size:.92rem}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px;min-width:0}.full{grid-column:1/-1}label{font-size:.9rem;font-weight:650}
+input,textarea,select{width:100%;min-height:46px;border:1px solid #c8d3e0;border-radius:10px;padding:10px 12px;background:#fff;color:var(--ink);font:inherit}textarea{min-height:100px;resize:vertical}input:focus,textarea:focus,select:focus{outline:3px solid rgba(36,87,166,.15);border-color:var(--blue)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:10px;min-height:46px;padding:10px 16px;font:700 .95rem system-ui;cursor:pointer}button:focus-visible{outline:3px solid #8bb7ff;outline-offset:2px}.primary{background:var(--blue);color:white}.send{background:var(--green);color:white}.neutral{background:#edf1f6;color:#26364a}.danger{background:#fff0ef;color:var(--red)}button:disabled{opacity:.55;cursor:not-allowed}
+.privacy{margin:16px 0;padding:11px 13px;background:#fff8e8;border:1px solid #f0dfb5;border-radius:10px;color:#684d16;font-size:.83rem}.status{min-height:22px;margin:10px 0 0;color:var(--muted);font-size:.88rem}
+.toolbar{display:flex;gap:10px;margin:14px 0}.toolbar input{flex:1}.count{color:var(--muted);font-size:.85rem;margin:0 0 10px}.person{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px;background:#fff}.person-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.person h3{margin:0;font-size:1rem;overflow-wrap:anywhere}.meta{color:var(--muted);font-size:.85rem;margin:4px 0}.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:.75rem;font-weight:700;background:#edf1f6;color:#42536a}.pill.new{background:#eaf2ff;color:#2457a6}.pill.talk{background:#fff3d9;color:#855900}.pill.done{background:#e8f6ed;color:#176b3c}.person-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.person-actions button{min-height:38px;padding:7px 11px;font-size:.84rem}.empty{text-align:center;padding:24px 12px;color:var(--muted);border:1px dashed #cbd5e1;border-radius:12px}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:.8rem;padding:0 12px 24px}
+@media(max-width:560px){header{padding:18px 14px}.header-inner,main{width:min(100% - 22px,820px)}main{padding-top:16px}.grid{grid-template-columns:1fr;gap:12px}.full{grid-column:auto}.tabs{position:sticky;top:0;background:var(--bg);padding:6px 0;z-index:2}.tab{padding:10px 8px;font-size:.88rem}.actions{flex-direction:column}.actions button{width:100%}.toolbar{flex-direction:column}.person-top{flex-direction:column}.person-actions button{flex:1}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <h1 class="brand">MINHAS MÉTRICAS</h1>
-      <p class="subtitle">Formulário temporário para compartilhamento</p>
-    </div>
-  </header>
-  <main>
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Novo registro</h2>
-      <p class="intro">Preencha os campos e compartilhe as informações pelo WhatsApp.</p>
-      <form id="record-form" autocomplete="off">
-        <div class="grid">
-          <div class="field full">
-            <label for="custodiado">Nome do custodiado</label>
-            <input id="custodiado" name="custodiado" type="text" maxlength="120" autocomplete="off" required>
-          </div>
-          <div class="field">
-            <label for="cpf">CPF</label>
-            <input id="cpf" name="cpf" type="text" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="contato">Nome do contato</label>
-            <input id="contato" name="contato" type="text" maxlength="120" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="parentesco">Parentesco</label>
-            <input id="parentesco" name="parentesco" type="text" maxlength="60" placeholder="Ex.: mãe, irmão, esposa" autocomplete="off">
-          </div>
-          <div class="field">
-            <label for="fone">Telefone do contato</label>
-            <input id="fone" name="fone" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000" autocomplete="off">
-          </div>
-          <div class="field full">
-            <label for="observacao">Observações</label>
-            <textarea id="observacao" name="observacao" maxlength="1000" placeholder="Digite uma observação breve..." autocomplete="off"></textarea>
-            <span class="hint">Máximo de 1.000 caracteres.</span>
-          </div>
-        </div>
-        <div class="privacy"><strong>Privacidade:</strong> este site não possui banco de dados e não grava os campos no armazenamento do navegador. As informações permanecem apenas na página aberta até você limpar o formulário ou fechar a página. Ao compartilhar, o conteúdo será entregue ao aplicativo escolhido.</div>
-        <div class="actions">
-          <button class="send" id="share-btn" type="button">Compartilhar pelo WhatsApp</button>
-          <button class="clear" id="clear-btn" type="reset">Limpar formulário</button>
-        </div>
-        <p class="status" id="status" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-  </main>
-  <footer>Minhas Métricas · Não feche a página antes de concluir o compartilhamento.</footer>
-  <script>
-    const form = document.getElementById('record-form');
-    const status = document.getElementById('status');
-    const shareButton = document.getElementById('share-btn');
-    const cpf = document.getElementById('cpf');
-    const phone = document.getElementById('fone');
-
-    function digits(value){ return value.replace(/\D/g, ''); }
-    cpf.addEventListener('input', () => {
-      let v = digits(cpf.value).slice(0,11);
-      v = v.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-      cpf.value = v;
-    });
-    phone.addEventListener('input', () => {
-      let v = digits(phone.value).slice(0,11);
-      if(v.length > 10) v = v.replace(/(\d{2})(\d{5})(\d{0,4})/, '($1) $2-$3');
-      else if(v.length > 6) v = v.replace(/(\d{2})(\d{4})(\d{0,4})/, '($1) $2-$3');
-      else if(v.length > 2) v = v.replace(/(\d{2})(\d+)/, '($1) $2');
-      phone.value = v;
-    });
-
-    function buildMessage(){
-      const data = new FormData(form);
-      const fields = [
-        ['NOME DO CUSTODIADO', data.get('custodiado')],
-        ['CPF', data.get('cpf')],
-        ['CONTATO', data.get('contato')],
-        ['PARENTESCO', data.get('parentesco')],
-        ['FONE', data.get('fone')],
-        ['OBSERVAÇÕES', data.get('observacao')]
-      ];
-      return 'DADOS DO REGISTRO\\n\\n' + fields.map(([label,value]) => label + ': ' + (String(value || '').trim() || 'Não informado')).join('\\n');
-    }
-
-    shareButton.addEventListener('click', async () => {
-      if(!form.reportValidity()) return;
-      const message = buildMessage();
-      status.textContent = '';
-      try{
-        if(navigator.share){
-          await navigator.share({text: message});
-          status.textContent = 'Compartilhamento concluído ou entregue ao aplicativo escolhido. Confira o WhatsApp antes de limpar os dados.';
-        }else{
-          const url = 'https://wa.me/?text=' + encodeURIComponent(message);
-          window.open(url, '_blank', 'noopener,noreferrer');
-          status.textContent = 'O WhatsApp foi aberto. Escolha o contato e confirme o envio. Os dados continuam no formulário.';
-        }
-      }catch(error){
-        if(error && error.name === 'AbortError'){
-          status.textContent = 'Compartilhamento cancelado. Seus dados continuam no formulário.';
-        }else{
-          status.textContent = 'Não foi possível abrir o compartilhamento. Verifique o navegador e tente novamente.';
-        }
-      }
-    });
-
-    form.addEventListener('reset', () => {
-      status.textContent = 'Campos limpos. Nenhum registro foi salvo pelo site.';
-    });
-  </script>
+<header><div class="header-inner"><h1 class="brand">MINHAS MÉTRICAS</h1><p class="subtitle">Agenda pessoal de prospecção e contatos</p></div></header>
+<main>
+<nav class="tabs" aria-label="Navegação principal">
+<button class="tab active" id="tab-new" type="button">Novo cadastro</button>
+<button class="tab" id="tab-list" type="button">Minha lista <span id="tab-count"></span></button>
+</nav>
+<section id="view-new" class="card">
+<h2 id="form-title">Cadastrar interessado</h2><p class="intro">Preencha os dados e salve na lista deste aparelho.</p>
+<form id="record-form" autocomplete="off">
+<div class="grid">
+<div class="field full"><label for="custodiado">Nome do custodiado</label><input id="custodiado" name="custodiado" maxlength="120" required></div>
+<div class="field"><label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" maxlength="14" placeholder="000.000.000-00"></div>
+<div class="field"><label for="contato">Nome do contato</label><input id="contato" name="contato" maxlength="120"></div>
+<div class="field"><label for="parentesco">Parentesco</label><input id="parentesco" name="parentesco" maxlength="60" placeholder="Ex.: mãe, irmão, esposa"></div>
+<div class="field"><label for="fone">Telefone do contato</label><input id="fone" name="fone" type="tel" inputmode="tel" maxlength="20" placeholder="(00) 00000-0000"></div>
+<div class="field full"><label for="observacao">Observações</label><textarea id="observacao" name="observacao" maxlength="1000" placeholder="Anotações breves..."></textarea></div>
+<div class="field full"><label for="status-atendimento">Status do atendimento</label><select id="status-atendimento" name="status"><option value="Não contatado">Não contatado</option><option value="Em negociação">Em negociação</option><option value="Atendimento concluído">Atendimento concluído</option></select></div>
+</div>
+<div class="privacy"><strong>Armazenamento local:</strong> os cadastros ficam neste navegador e neste aparelho, usando o banco local IndexedDB. Não são enviados ao GitHub nem sincronizados com outros dispositivos. Quem tiver acesso desbloqueado ao aparelho ou ao perfil do navegador poderá acessar esses dados. Evite cadastrar informações desnecessárias e mantenha o aparelho protegido.</div>
+<div class="actions"><button class="primary" id="save-btn" type="submit">Salvar interessado</button><button class="send" id="share-current" type="button">Compartilhar pelo WhatsApp</button><button class="neutral" id="clear-form" type="reset">Limpar campos</button></div>
+<p class="status" id="form-status" role="status" aria-live="polite"></p>
+</form>
+</section>
+<section id="view-list" class="card hidden">
+<h2>Minha lista de interessados</h2><p class="intro">Pesquise, atualize o status ou compartilhe um cadastro.</p>
+<div class="toolbar"><input id="search" type="search" placeholder="Pesquisar por nome, CPF ou telefone..." aria-label="Pesquisar interessados"><select id="filter-status" aria-label="Filtrar por status"><option value="">Todos os status</option><option>Não contatado</option><option>Em negociação</option><option>Atendimento concluído</option></select></div>
+<p class="count" id="list-count">0 cadastros</p><div id="people-list"></div>
+<div class="actions"><button class="danger" id="delete-all" type="button">Excluir todos os cadastros</button></div>
+<p class="status" id="list-status" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer>Minhas Métricas · Dados armazenados somente neste aparelho.</footer>
+<script>
+const DB_NAME='MinhasMetricasLocal', DB_VERSION=1, STORE='interessados';
+const form=document.getElementById('record-form'), formStatus=document.getElementById('form-status'), listStatus=document.getElementById('list-status');
+const cpf=document.getElementById('cpf'), phone=document.getElementById('fone');
+let db, editingId=null, people=[];
+function digits(v){return v.replace(/\D/g,'');}
+cpf.addEventListener('input',()=>{let v=digits(cpf.value).slice(0,11);v=v.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2');cpf.value=v;});
+phone.addEventListener('input',()=>{let v=digits(phone.value).slice(0,11);if(v.length>10)v=v.replace(/(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');else if(v.length>6)v=v.replace(/(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');else if(v.length>2)v=v.replace(/(\d{2})(\d+)/,'($1) $2');phone.value=v;});
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function store(mode='readonly'){return db.transaction(STORE,mode).objectStore(STORE);}
+function getAll(){return new Promise((resolve,reject)=>{const r=store().getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error);});}
+function saveRecord(record){return new Promise((resolve,reject)=>{const s=store('readwrite'),r=record.id?s.put(record):s.add(record);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});}
+function deleteRecord(id){return new Promise((resolve,reject)=>{const r=store('readwrite').delete(Number(id));r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function clearAll(){return new Promise((resolve,reject)=>{const r=store('readwrite').clear();r.onsuccess=resolve;r.onerror=()=>reject(r.error);});}
+function values(){const d=new FormData(form);return {custodiado:String(d.get('custodiado')||'').trim(),cpf:String(d.get('cpf')||'').trim(),contato:String(d.get('contato')||'').trim(),parentesco:String(d.get('parentesco')||'').trim(),fone:String(d.get('fone')||'').trim(),observacao:String(d.get('observacao')||'').trim(),status:String(d.get('status')||'Não contatado')};}
+function message(p){return 'DADOS DO INTERESSADO\n\nNOME DO CUSTODIADO: '+(p.custodiado||'Não informado')+'\nCPF: '+(p.cpf||'Não informado')+'\nCONTATO: '+(p.contato||'Não informado')+'\nPARENTESCO: '+(p.parentesco||'Não informado')+'\nFONE: '+(p.fone||'Não informado')+'\nOBSERVAÇÕES: '+(p.observacao||'Não informado');}
+async function share(p){const text=message(p);try{if(navigator.share){await navigator.share({text});return 'Compartilhamento aberto. Escolha o WhatsApp e confirme o envio.';}window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');return 'WhatsApp aberto. Escolha o contato e confirme o envio.';}catch(e){if(e.name==='AbortError')return 'Compartilhamento cancelado.';return 'Não foi possível abrir o compartilhamento.';}}
+function showView(which){const isNew=which==='new';document.getElementById('view-new').classList.toggle('hidden',!isNew);document.getElementById('view-list').classList.toggle('hidden',isNew);document.getElementById('tab-new').classList.toggle('active',isNew);document.getElementById('tab-list').classList.toggle('active',!isNew);if(!isNew)renderList();}
+document.getElementById('tab-new').onclick=()=>showView('new');document.getElementById('tab-list').onclick=()=>showView('list');
+form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;try{const record=values();if(editingId!==null)record.id=editingId;record.updatedAt=new Date().toISOString();if(!record.id)record.createdAt=record.updatedAt;await saveRecord(record);editingId=null;form.reset();document.getElementById('form-title').textContent='Cadastrar interessado';document.getElementById('save-btn').textContent='Salvar interessado';formStatus.textContent='Cadastro salvo neste aparelho.';await refresh();}catch(e){formStatus.textContent='Não foi possível salvar. Verifique o espaço disponível no aparelho.';}});
+document.getElementById('share-current').onclick=async()=>{if(!form.reportValidity())return;formStatus.textContent=await share(values());};
+form.addEventListener('reset',()=>{editingId=null;document.getElementById('form-title').textContent='Cadastrar interessado';document.getElementById('save-btn').textContent='Salvar interessado';});
+function escapeHTML(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function badgeClass(s){return s==='Em negociação'?'talk':s==='Atendimento concluído'?'done':'new';}
+async function renderList(){const q=document.getElementById('search').value.toLowerCase().trim(),filter=document.getElementById('filter-status').value;const shown=people.filter(p=>(!filter||p.status===filter)&&[p.custodiado,p.cpf,p.contato,p.fone].some(v=>String(v||'').toLowerCase().includes(q)));document.getElementById('list-count').textContent=shown.length+' de '+people.length+' cadastro(s)';const root=document.getElementById('people-list');if(!shown.length){root.innerHTML='<div class="empty">Nenhum interessado encontrado.</div>';return;}root.innerHTML=shown.map(p=>'<article class="person"><div class="person-top"><div><h3>'+escapeHTML(p.custodiado)+'</h3><p class="meta">Contato: '+escapeHTML(p.contato||'Não informado')+' · '+escapeHTML(p.fone||'Sem telefone')+'</p><span class="pill '+badgeClass(p.status)+'">'+escapeHTML(p.status)+'</span></div></div><div class="person-actions"><button class="send" data-action="share" data-id="'+p.id+'">WhatsApp</button><button class="neutral" data-action="edit" data-id="'+p.id+'">Editar</button><button class="danger" data-action="delete" data-id="'+p.id+'">Excluir</button></div></article>').join('');}
+document.getElementById('people-list').addEventListener('click',async e=>{const b=e.target.closest('button[data-action]');if(!b)return;const p=people.find(x=>x.id===Number(b.dataset.id));if(!p)return;if(b.dataset.action==='share'){listStatus.textContent=await share(p);}else if(b.dataset.action==='edit'){editingId=p.id;for(const k of ['custodiado','cpf','contato','parentesco','fone','observacao'])form.elements[k].value=p[k]||'';form.elements.status.value=p.status||'Não contatado';document.getElementById('form-title').textContent='Editar interessado';document.getElementById('save-btn').textContent='Salvar alterações';formStatus.textContent='Editando cadastro existente.';showView('new');window.scrollTo({top:0,behavior:'smooth'});}else if(b.dataset.action==='delete'){if(confirm('Excluir o cadastro de '+p.custodiado+' deste aparelho?')){await deleteRecord(p.id);await refresh();listStatus.textContent='Cadastro excluído.';}}});
+document.getElementById('search').addEventListener('input',renderList);document.getElementById('filter-status').addEventListener('change',renderList);
+document.getElementById('delete-all').onclick=async()=>{if(people.length&&confirm('Excluir DEFINITIVAMENTE todos os cadastros salvos neste aparelho?')){await clearAll();await refresh();listStatus.textContent='Todos os cadastros foram excluídos deste navegador.';}};
+async function refresh(){people=await getAll();document.getElementById('tab-count').textContent='('+people.length+')';await renderList();}
+(async()=>{try{if(!('indexedDB'in window))throw new Error('IndexedDB indisponível');db=await openDB();await refresh();}catch(e){document.getElementById('save-btn').disabled=true;formStatus.textContent='O armazenamento local não está disponível neste navegador. Não cadastre dados até resolver isso.';}})();
+</script>
 </body>
 </html>
